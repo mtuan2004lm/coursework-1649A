@@ -1,4 +1,5 @@
 import java.util.*;
+import javax.swing.*;
 
 // Class đại diện cho một đơn hàng
 class Order {
@@ -131,9 +132,11 @@ class SearchingAlgorithms {
     }
 }
 
-// Main Class Demo
+// Main Class Demo (dùng GUI thay cho terminal)
 public class OnlineBookstoreDemo {
     public static void main(String[] args) {
+        StringBuilder output = new StringBuilder();
+
         // Tạo một vài đơn hàng
         Order order1 = new Order(101, "Alice", "Hanoi",
                 new ArrayList<>(Arrays.asList("Java", "Python", "C++")));
@@ -148,14 +151,13 @@ public class OnlineBookstoreDemo {
         orderQueue.enqueue(order2);
         orderQueue.enqueue(order3);
 
-        System.out.println("Processing Orders in Queue:");
+        output.append("Processing Orders in Queue:\n");
         while (!orderQueue.isEmpty()) {
             Order current = orderQueue.dequeue();
-            System.out.println(current);
-
+            output.append(current).append("\n");
             // Sort books in order
             SortingAlgorithms.insertionSort(current.books);
-            System.out.println("Sorted Books: " + current.books);
+            output.append("Sorted Books: ").append(current.books).append("\n\n");
         }
 
         // Stack demo (Undo)
@@ -163,17 +165,18 @@ public class OnlineBookstoreDemo {
         actions.push("Add Book");
         actions.push("Update Address");
         actions.push("Cancel Order");
-
-        System.out.println("\nUndo last action: " + actions.pop());
+        output.append("Undo last action: ").append(actions.pop()).append("\n\n");
 
         // Searching demo
         List<Order> orderList = Arrays.asList(order1, order2, order3);
         Order foundOrder = SearchingAlgorithms.linearSearch(orderList, 102);
-        System.out.println("\nLinear Search Result: " + foundOrder);
+        output.append("Linear Search Result: ").append(foundOrder).append("\n");
 
-        // Binary Search demo
         orderList.sort(Comparator.comparingInt(o -> o.orderId));
         Order binaryFound = SearchingAlgorithms.binarySearch(orderList, 103);
-        System.out.println("Binary Search Result: " + binaryFound);
+        output.append("Binary Search Result: ").append(binaryFound).append("\n");
+
+        // Hiển thị kết quả ra GUI thay vì terminal
+        JOptionPane.showMessageDialog(null, output.toString(), "Online Bookstore", JOptionPane.INFORMATION_MESSAGE);
     }
 }
